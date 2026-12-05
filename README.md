@@ -8,19 +8,22 @@ Offline, deterministic validation framework for continuously auditing autonomous
 make run
 ```
 
-Runs the offline 10,000-call sample profile (training the calibrated classifier on `TRAIN`, tuning per-direction thresholds on `DEV`, routing with `StubJudge`, computing CUSUM version drift and Wilson miss-rate bounds) and writes the self-contained dashboard to `out/report.html`.
+Works on a clean machine with only `git`, `make`, and Docker (no local Python 3.12 or `.venv` required). It builds the `voice-audit:dev` Docker image on the pinned `python:3.12.16-slim` base with exact pinned dependencies from `requirements.txt`, runs the offline 10,000-call sample profile inside the container (`--network=none`, as the non-root `voiceaudit` user) — training the calibrated classifier on `TRAIN`, tuning per-direction thresholds on `DEV`, routing with `StubJudge`, computing CUSUM version drift and Wilson miss-rate bounds — and writes the self-contained dashboard to `out/report.html` on the host.
 
 Other commands:
+- `make run-local` — run the same 10,000-call sample profile locally using `.venv` (or `PYTHON=...`)
 - `make test` — full unit, invariant, adversarial, and milestone test suite
 - `make bench` — 100,000-call day-scale throughput, latency (`p50`/`p95`/`p99`), peak memory, ECE, and sharding benchmark
-- `make check` — clean-clone / pin-verification / `make test` / `make run` check script
+- `make check` — clean-clone / pin-verification / container build+run+test / local check script
+- `make docker-test` — run the full pytest suite inside the Docker image (`--network=none`)
 - `PYTHONPATH=src python3 -m voice_audit audit events.jsonl --mode routed` — audit a JSONL stream
 
 Docker (no network at runtime):
 
 ```bash
-docker build --no-cache -t voice-audit:dev .
+docker build -t voice-audit:dev .
 docker run --rm --network=none voice-audit:dev
+docker run --rm --network=none -v "$(pwd)/out:/app/out" voice-audit:dev
 docker run --rm --network=none voice-audit:dev python -m pytest
 ```
 

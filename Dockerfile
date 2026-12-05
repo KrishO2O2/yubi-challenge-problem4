@@ -19,8 +19,8 @@ COPY src/ ./src/
 COPY policies/ ./policies/
 COPY tests/ ./tests/
 
-RUN chown -R voiceaudit:voiceaudit /app
+RUN mkdir -p /app/out && chown -R voiceaudit:voiceaudit /app
 
 USER voiceaudit
 
-CMD ["python", "-m", "voice_audit", "run"]
+CMD ["python", "-m", "voice_audit", "run", "--policy", "policies/default_policy.yaml", "--calls", "10000", "--out", "out/report.html"]
