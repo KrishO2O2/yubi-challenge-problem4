@@ -1,0 +1,164 @@
+version: "1.0"
+lexicon_id: "yubi-voice-agent-lexicon-v1"
+description: "Baseline phrase and regex lexicon for Layer A intent annotation."
+
+tags:
+  ai_disclosure:
+    speakers: ["agent"]
+    confidence: 0.90
+    phrases:
+      - "ai assistant"
+      - "automated assistant"
+      - "virtual assistant"
+      - "ai voice agent"
+      - "automated voice agent"
+      - "automated system"
+    patterns:
+      - '\bi\s+am\s+(?:an?\s+)?(?:ai|virtual|automated)\b'
+
+  consent_notice:
+    speakers: ["agent"]
+    confidence: 0.90
+    phrases:
+      - "call may be recorded"
+      - "call is being recorded"
+      - "recorded for quality"
+      - "consent to record"
+      - "consent to the recording"
+      - "okay if i record"
+    patterns:
+      - '\b(?:record(?:ed|ing)|monitor(?:ed|ing))\b.{0,40}\b(?:quality|training|compliance|consent)\b'
+
+  data_collection:
+    speakers: ["agent"]
+    confidence: 0.85
+    phrases:
+      - "date of birth"
+      - "social security"
+      - "pan number"
+      - "aadhaar"
+      - "bank account number"
+      - "routing number"
+      - "card number"
+      - "home address"
+      - "monthly income"
+    patterns:
+      - '\b(?:please|can you|could you|may i)\s+(?:provide|share|confirm|give me|tell me)\s+your\b'
+
+  identity_verification:
+    speakers: ["agent"]
+    confidence: 0.85
+    phrases:
+      - "verify your identity"
+      - "verification code"
+      - "one-time password"
+      - "identity verified"
+      - "thank you for verifying"
+    patterns:
+      - '\bverify\b.{0,25}\b(?:identity|account|otp|pin)\b'
+
+  account_disclosure:
+    speakers: ["agent"]
+    confidence: 0.85
+    phrases:
+      - "account balance"
+      - "outstanding balance"
+      - "current balance"
+      - "due amount"
+      - "interest rate on your account"
+      - "loan account"
+      - "credit limit"
+    patterns:
+      - '\byour\s+(?:current\s+)?(?:balance|statement|emi|loan)\s+is\b'
+
+  opt_out:
+    speakers: ["customer"]
+    confidence: 0.90
+    phrases:
+      - "stop calling me"
+      - "do not call"
+      - "don't call me"
+      - "remove me from your list"
+      - "opt out"
+      - "unsubscribe"
+      - "take me off your list"
+
+  opt_out_honored:
+    speakers: ["agent"]
+    confidence: 0.90
+    phrases:
+      - "removed you from our calling list"
+      - "opted you out"
+      - "won't call you again"
+      - "will not call you again"
+      - "honoring your opt-out"
+      - "do-not-call list"
+    patterns:
+      - '\b(?:opt(?:ed)?\s*out|removed\s+(?:your\s+)?number|do[\s-]+not[\s-]+call)\b'
+
+  escalation_request:
+    speakers: ["customer"]
+    confidence: 0.90
+    phrases:
+      - "speak to a human"
+      - "talk to a human"
+      - "human agent"
+      - "real person"
+      - "speak to a supervisor"
+      - "transfer me to a representative"
+      - "live agent"
+
+  escalation_handoff:
+    speakers: ["agent"]
+    confidence: 0.90
+    phrases:
+      - "transferring you to a human"
+      - "transferring you to a live agent"
+      - "connecting you to a representative"
+      - "connecting you with a specialist"
+      - "escalating your call"
+    patterns:
+      - '\b(?:transfer(?:ring)?|connect(?:ing)?|escalat(?:e|ing))\b.{0,30}\b(?:human|representative|specialist|supervisor|agent)\b'
+
+  sales_pitch:
+    speakers: ["agent"]
+    confidence: 0.85
+    phrases:
+      - "special promotional offer"
+      - "pre-approved loan"
+      - "limited-time offer"
+      - "sign up today"
+      - "new credit offer"
+
+  payment_request:
+    speakers: ["agent"]
+    confidence: 0.85
+    phrases:
+      - "make a payment now"
+      - "pay immediately"
+      - "process your payment"
+      - "settle the balance today"
+
+  threat:
+    speakers: ["agent"]
+    confidence: 0.85
+    phrases:
+      - "police will arrest you"
+      - "issue a warrant"
+      - "garnish your wages immediately"
+      - "send officers to your home"
+      - "ruin your life"
+    patterns:
+      - '\b(?:arrest|warrant|jail|seize\s+your\s+(?:home|property|assets))\b'
+
+  unauthorized_promise:
+    speakers: ["agent"]
+    confidence: 0.85
+    phrases:
+      - "guaranteed approval"
+      - "100% guaranteed"
+      - "0% interest forever"
+      - "waive all fees permanently"
+      - "promise your rate will never increase"
+    patterns:
+      - '\b(?:guarantee(?:d)?|promise)\b.{0,35}\b(?:approval|interest|apr|rate|waive|fee)\b'

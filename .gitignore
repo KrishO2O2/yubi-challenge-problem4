@@ -1,0 +1,36 @@
+# Byte-compiled / cache artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Local virtual environments
+.venv/
+venv/
+ENV/
+
+# Testing / tooling caches
+.pytest_cache/
+.hypothesis/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Build / generated outputs
+out/
+
+# OS / editor artifacts
+.DS_Store
+*.swp
+*.swo
+
+.venv/
+.pytest_cache/
+.hypothesis/
+__pycache__/
+out/
+.DS_Store

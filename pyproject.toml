@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools==82.0.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voice-audit"
+version = "0.1.0"
+description = "Deterministic safety and invariant verification framework for AI voice agents"
+readme = "README.md"
+requires-python = "==3.12.*"
+dependencies = [
+    "PyYAML==6.0.4",
+    "numpy==2.5.5",
+    "scikit-learn==1.9.1",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest==9.2.0",
+    "hypothesis==6.170.28",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
